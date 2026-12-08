@@ -301,6 +301,8 @@ x-dc {
 .hero__intro {
   position: relative;
   z-index: 3;
+  /* Los márgenes automáticos agrupan la frase con el saludo y los centran en el espacio libre. */
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   gap: clamp(14px, 2vw, 24px);
@@ -320,6 +322,7 @@ x-dc {
   font-weight: 700;
   font-size: clamp(24px, 2.5vw, 40px);
   line-height: 1.04;
+  text-wrap: balance;
   letter-spacing: -0.025em;
   color: #1c1d27;
 }
@@ -334,8 +337,8 @@ x-dc {
   will-change: transform;
   font-family: "Neulis Cursive", "Nunito", sans-serif;
   font-weight: 800;
-  /* El tope evita que "¡Hola!" supere el ancho de su columna (660 px) y se corte. */
-  font-size: clamp(84px, 15.5vw, 235px);
+  /* Tamaño pensado para que "Hello!" (más ancho que "¡Hola!") quepa en su columna. */
+  font-size: clamp(84px, 14vw, 220px);
   line-height: 0.84;
   letter-spacing: -0.055em;
   color: #5e4f9c;
@@ -349,7 +352,9 @@ x-dc {
 }
 
 .hero__line {
-  overflow: hidden;
+  /* Solo recorta en vertical (animación de entrada); así "Hello!" no se corta a lo ancho. */
+  overflow-x: visible;
+  overflow-y: clip;
   padding-right: 0.15em;
   padding-bottom: 0.14em;
   margin-bottom: -0.08em;
@@ -358,6 +363,7 @@ x-dc {
 .hero__summary {
   position: relative;
   z-index: 3;
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
