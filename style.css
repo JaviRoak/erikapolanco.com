@@ -318,7 +318,7 @@ x-dc {
   margin: 0;
   font-family: "Neulis Cursive", "Nunito", sans-serif;
   font-weight: 700;
-  font-size: clamp(26px, 3vw, 48px);
+  font-size: clamp(24px, 2.5vw, 40px);
   line-height: 1.04;
   letter-spacing: -0.025em;
   color: #1c1d27;
@@ -334,12 +334,12 @@ x-dc {
   will-change: transform;
   font-family: "Neulis Cursive", "Nunito", sans-serif;
   font-weight: 800;
-  /* La frase ocupa varias líneas dentro de su columna (660 px). */
-  font-size: clamp(30px, 3.6vw, 58px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  /* El tope evita que "¡Hola!" supere el ancho de su columna (660 px) y se corte. */
+  font-size: clamp(84px, 15.5vw, 235px);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
   color: #5e4f9c;
-  text-wrap: balance;
+  white-space: nowrap;
   align-self: flex-start;
   width: min(48%, 660px);
 }
@@ -2211,7 +2211,7 @@ x-dc {
   .hero__intro { gap: 8px; }
   .hero__eyebrow { font-size: 13px; }
   .hero__title { font-size: clamp(27px, 6vw, 42px); }
-  .hero__greeting { font-size: clamp(28px, 8vw, 46px); line-height: 1.02; }
+  .hero__greeting { font-size: clamp(70px, 20vw, 150px); line-height: .9; }
   .hero__portrait { position: relative; right: auto; bottom: auto; justify-self: center; max-width: 100%; width: auto; height: min(48dvh, 430px); min-height: 240px; object-fit: contain; }
   .hero__summary { gap: 12px; }
   .hero__description { font-size: 16px; }
