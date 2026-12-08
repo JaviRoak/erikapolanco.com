@@ -183,7 +183,7 @@ window.PortfolioI18n = (() => {
   const textStates = new WeakMap();
   const attributeStates = new WeakMap();
   const attrs = ["aria-label", "title", "alt", "data-screen-label"];
-  let language = "es";
+  let language = "en";
   let root;
   let observer;
 
@@ -286,7 +286,7 @@ window.PortfolioI18n = (() => {
 
   function init(container) {
     root = container;
-    setLanguage("es");
+    setLanguage("en");
     const onClick = (event) => {
       const button = event.target.closest("[data-lang]");
       if (button && root.contains(button)) setLanguage(button.dataset.lang);
