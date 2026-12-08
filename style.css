@@ -301,7 +301,7 @@ x-dc {
 .hero__intro {
   position: relative;
   z-index: 3;
-  /* Los márgenes automáticos agrupan la frase con el saludo y los centran en el espacio libre. */
+  /* Junto con el margen inferior de .hero__summary, centra el bloque del hero en el espacio libre. */
   margin-top: auto;
   display: flex;
   flex-direction: column;
@@ -363,22 +363,14 @@ x-dc {
 .hero__summary {
   position: relative;
   z-index: 3;
-  margin-top: auto;
+  /* Con el margen automático de .hero__intro, centra el bloque saludo + frase + botón. */
+  margin-bottom: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: clamp(18px, 2vw, 28px);
   align-self: flex-start;
   width: min(48%, 660px);
-}
-
-.hero__description {
-  margin: 0;
-  font-size: clamp(15px, 1.2vw, 18px);
-  line-height: 1.5;
-  color: #1c1d27;
-  max-width: 40ch;
-  text-wrap: pretty;
 }
 
 /* Botón del hero: relleno índigo sin borde; se vuelve verde al pasar el cursor. */
@@ -2220,7 +2212,6 @@ x-dc {
   .hero__greeting { font-size: clamp(70px, 20vw, 150px); line-height: .9; }
   .hero__portrait { position: relative; right: auto; bottom: auto; justify-self: center; max-width: 100%; width: auto; height: min(48dvh, 430px); min-height: 240px; object-fit: contain; }
   .hero__summary { gap: 12px; }
-  .hero__description { font-size: 16px; }
   .hero__stickers { opacity: .25; }
   .identity { margin-top: 32px; }
   .identity__frame { min-height: 0; grid-template-columns: 1fr; padding: 40px 24px; gap: 24px; }

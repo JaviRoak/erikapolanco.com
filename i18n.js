@@ -24,7 +24,6 @@ window.PortfolioI18n = (() => {
     ["A través de marcas, imágenes e historias,", "Through brands, images and stories,"],
     ["te comparto mi manera de diseñar.", "I share my way of designing."],
     ["¡Hola!", "Hello!"],
-    ["Diseño identidades, ilustraciones y piezas editoriales donde cada decisión tiene una razón.", "I create identities, illustrations and editorial pieces where every decision has a purpose."],
     ["Ver proyectos", "View projects"],
     ["Diseño gráfico", "Graphic design"],
     ["Branding", "Branding"],
