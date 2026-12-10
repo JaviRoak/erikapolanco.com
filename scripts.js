@@ -7,7 +7,9 @@
 /* Google Analytics: pega aquí tu ID de medición (por ejemplo "G-AB12CD34EF").
    Mientras conserve las X no se carga nada, aunque el visitante acepte las cookies. */
 const GA_ID = "G-XXXXXXXXXX";
-const PROJECT_GALLERY_ENABLED = false; // Reactivar cuando vuelvan las fichas de imágenes.
+// Galería con todas las imágenes de cada proyecto dentro de su ficha.
+// Reactivar cuando vuelvan las fichas de imágenes; la descripción se muestra siempre.
+const PROJECT_GALLERY_ENABLED = false;
 const CONSENT_KEY = "ep-cookies";
 const CONSENT_MONTHS = 12;
 
@@ -153,6 +155,7 @@ const LEGAL = {
 /* Proyectos organizados por disciplina.
    - folder: nombre exacto de la carpeta en assets/portafolio-preview/.
    - cover: imagen de portada; backdrop (opcional) va detrás de cover.
+   - desc: párrafos de la descripción que se muestran al abrir el proyecto.
    - beetle: escarabajo de assets/ que abre la disciplina.
    - theme: colores que adopta la sección al entrar en la disciplina. */
 const PROJECTS_BASE_THEME = {
@@ -194,6 +197,10 @@ const DISCIPLINES = [
     projects: [
       {
         folder: "Garras y Bigotes",
+        desc: [
+          "Diseñé Garras y Bigotes, un libro infantil que comienza con los grandes felinos y termina con el gato doméstico. La secuencia lleva al lector del león, el tigre, la chita y el puma a un animal que quizá ve todos los días. A medida que pasan las páginas, las ilustraciones ayudan a descubrir semejanzas en sus posturas, gestos y hábitos.",
+          "Usé esa comparación para que la fascinación por los felinos salvajes se extendiera a los gatos comunes. Frente al abandono y la sobrepoblación de gatos, el libro propone acercarse a ellos con más empatía y respeto, incluidos los que viven en la calle.",
+        ],
         name: "Garras y Bigotes",
         tag: "Doce especies, una historia",
         cat: "Ilustración · Diseño educativo",
@@ -201,6 +208,10 @@ const DISCIPLINES = [
       },
       {
         folder: "Imborrable",
+        desc: [
+          "Desarrollé el branding de Imborrable, una exposición infantil itinerante del Ministerio de Cultura con el apoyo del PNUD. El proyecto buscaba acercar a los niños a la cultura salvadoreña y ofrecerles una manera de explorar sus tradiciones a través de imágenes.",
+          "Ilustré distintos elementos culturales, entre ellos las máscaras de los historiantes. Me interesaba que los niños se detuvieran en los rostros, observaran sus rasgos y se preguntaran quién usa esas máscaras y de dónde viene la tradición. Esos detalles se convirtieron en un punto de entrada para hablar de memoria cultural.",
+        ],
         name: "Imborrable",
         tag: "Memorias que permanecen",
         cat: "Identidad visual · Ilustración",
@@ -208,6 +219,10 @@ const DISCIPLINES = [
       },
       {
         folder: "JardinBotanico",
+        desc: [
+          "Realicé ilustraciones científicas para las carteleras educativas del Jardín Botánico La Laguna. Mi reto fue representar las especies que el jardín protege con imágenes que llamaran la atención y que, a la vez, conservaran sus rasgos distintivos.",
+          "En cada ilustración procuré que se pudieran observar las formas y los detalles que ayudan a identificar la especie. La cartelera permite conocerla mediante la imagen y la información escrita, y el recorrido ofrece la posibilidad de reconocerla al verla en el propio jardín.",
+        ],
         name: "Jardín Botánico",
         tag: "Naturaleza para descubrir",
         cat: "Diseño de información",
@@ -239,6 +254,10 @@ const DISCIPLINES = [
     projects: [
       {
         folder: "Tuareg Coco",
+        desc: [
+          "Rediseñé el empaque de Tuareg Coco a partir del concepto «el lado más cremoso del coco». Quería conservar el reconocimiento del producto y darle al coco un papel más claro en la experiencia de apertura. Para lograrlo, trasladé al empaque el contraste entre la cáscara marrón y la pulpa blanca.",
+          "El exterior marrón prepara el contraste que aparece al abrirlo. El interior blanco recuerda la pulpa recién descubierta y anticipa la cremosidad del producto. Así, el concepto se comunica también con el gesto de abrir el empaque.",
+        ],
         name: "Tuareg Coco",
         tag: "El lado más cremoso",
         cat: "Packaging · Producto",
@@ -246,6 +265,10 @@ const DISCIPLINES = [
       },
       {
         folder: "Kit Matcha",
+        desc: [
+          "Diseñé un empaque para un kit de matcha que introduce el ritual desde el momento de abrirlo. Tomé como referencia el furoshiki, la tradición japonesa de envolver con tela. Me interesó su manera de presentar un objeto como un regalo y de darle importancia al gesto de desenvolverlo.",
+          "Llevé esa idea a la experiencia del kit. Al abrir el empaque, la persona descubre los elementos que va a usar para preparar el té. Ese primer contacto marca la transición entre recibir el kit y empezar la preparación.",
+        ],
         name: "Kit de Matcha",
         tag: "Un ritual para los sentidos",
         cat: "Packaging · Experiencia",
@@ -253,6 +276,10 @@ const DISCIPLINES = [
       },
       {
         folder: "Arizona",
+        desc: [
+          "Partí de la idea de una explosión de sabor para desarrollar una pieza desplegable inspirada en Arizona Watermelon Vibes. Elegí el linograbado porque sus trazos marcados y sus contrastes me permitían expresar la intensidad del sabor a sandía mediante la ilustración.",
+          "La apertura forma parte de la composición. Al desplegar la pieza, los trazos y el color se extienden y la imagen gana presencia. Ese cambio de escala convierte la explosión de sabor en algo que la persona puede descubrir con sus propias manos.",
+        ],
         name: "Arizona",
         tag: "Watermelon vibes",
         cat: "Ilustración · Gráfica aplicada",
@@ -284,18 +311,30 @@ const DISCIPLINES = [
     projects: [
       {
         folder: "UMBRA",
+        desc: [
+          "Creé Umbra con el apoyo de Se Emprende para darles una segunda vida a prendas que todavía podían aprovecharse. Me encargué de la curaduría de ropa de segunda mano para personas que querían vestirse de manera formal en la oficina y conservar su estilo personal.",
+          "Diseñé una identidad visual limpia para generar confianza entre quienes suelen comprar fast fashion y tienen poca experiencia comprando ropa usada. Elegí el escarabajo como distintivo porque me atraía su belleza poco común, la misma cualidad que buscaba en las prendas que seleccionaba.",
+        ],
         name: "Umbra",
         cat: "Branding · Identidad",
         cover: "01. Horizontal Book.png",
       },
       {
         folder: "MACHIO",
+        desc: [
+          "Renové la identidad visual de Machio, una tienda de ropa vintage y de segunda mano. Conservé los rasgos reconocibles de su logotipo para mantener la conexión con quienes ya conocían la tienda y desarrollé ilustraciones que ampliaran sus posibilidades de comunicación.",
+          "Tomé como punto de partida la personalidad de las prendas. Quería que ese carácter se percibiera también en las piezas de la marca y que la identidad ayudara a presentar la compra de segunda mano como una opción cercana y confiable.",
+        ],
         name: "Machio",
         cat: "Gestión de identidad",
         cover: "Moda mostaza y libreta rosa.png",
       },
       {
         folder: "AMBU",
+        desc: [
+          "Diseñé la identidad visual de Ambú, una revista que explora distintas comunidades y formas de vivir a través de la comida. La publicación cambia de tema entre números, lo que permite pasar, por ejemplo, de la comida cruda a las recetas a base de hojas.",
+          "El reto fue construir una identidad que pudiera acompañar esos cambios. Busqué que cada edición tuviera una personalidad acorde con su tema y que el lector pudiera reconocer a Ambú desde la portada, incluso al encontrarse con una edición completamente distinta a la anterior.",
+        ],
         name: "Ambú",
         cat: "Editorial · Identidad",
         cover: "Monktails_AMB.png",
@@ -326,35 +365,59 @@ const DISCIPLINES = [
     projects: [
       {
         folder: "Cadejos",
+        desc: [
+          "Reinterpreté la leyenda salvadoreña de Los Cadejos como la historia de dos hermanos guardianes. Partí de mis ilustraciones para desarrollar a los personajes y exploré cómo sus posturas podían expresar distintas maneras de proteger, con la sensibilidad del Blanco y la actitud desafiante del Negro.",
+          "Fue mi primer proyecto en Maya 3D. Al pasar del dibujo al modelado, pude revisar cómo se leían las siluetas y los gestos desde distintos ángulos. El proyecto me permitió llevar mis ilustraciones del papel a otra dimensión y contar la historia a través del volumen.",
+        ],
         name: "Los Cadejos",
         cat: "Personajes · 3D",
         cover: "Cadejos_FondoRojo.png",
       },
       {
         folder: "Pollo Bonanza",
+        desc: [
+          "Reinterpreté al personaje de Pollo Bonanza para una propuesta de campaña de guerrilla que anunciaba su llegada a PedidosYa. Como el público ya reconocía al personaje, el reto era aprovechar esa familiaridad y darle un papel que comunicara la novedad de inmediato.",
+          "En el equipo le pusimos Bonzo y lo ilustré como repartidor. El casco y la moto ayudan a reconocer la acción, mientras que la mochila de PedidosYa conecta al personaje con el servicio que se quería promocionar.",
+        ],
         name: "Pollo Bonanza",
         cover: "LogoPolloBonanza.png",
         backdrop: "FondoRojo.jpg",
       },
       {
         folder: "COFFEE NEST",
+        desc: [
+          "Ilustré elementos de flora y fauna para las ediciones especiales Honey y Pacamara de Coffee Nest. El empaque ya tenía una ilustración de base que formaba parte de su identidad, así que trabajé a partir de ese lenguaje visual para integrar los nuevos elementos.",
+          "Mi reto fue darle a cada variedad una escena propia. Usé la flora y la fauna para introducir diferencias entre ambas ediciones y cuidé que las nuevas ilustraciones convivieran con el estilo que ya hacía reconocible al empaque.",
+        ],
         name: "Coffee Nest",
         cover: "IMG_3141.jpg",
       },
       {
         folder: "Coex Criollo",
+        desc: [
+          "Ilustré los personajes del empaque de Café Criollo para que el público salvadoreño pudiera reconocerse en ellos. Trabajé sus gestos a partir de la cercanía que se crea al encontrarse con alguien y compartir un café.",
+          "Me interesaba que los personajes le dieran al empaque una manera de hablar de esa costumbre. Sus expresiones y gestos sugieren el trato familiar de esos encuentros y le dan al café un contexto que resulta cercano para quien lo elige.",
+        ],
         name: "Café Criollo",
         cat: "Ilustración · Packaging",
         cover: "MckupCriollo.png",
       },
       {
         folder: "ElAmanteJapones",
+        desc: [
+          "Diseñé una propuesta de portada para El amante japonés, la novela de Isabel Allende. Elegí las cartas como elemento central porque podían sugerir un vínculo entre los personajes y despertar curiosidad por lo que se cuenta a través de ellas.",
+          "Mi decisión fue dejar esa relación abierta en la imagen. Al ver la portada, el lector encuentra una pista y puede preguntarse quién escribió esas cartas, a quién iban dirigidas y qué lugar ocupan en la historia. La ilustración funciona como una invitación a abrir el libro.",
+        ],
         name: "El Amante Japonés",
         cat: "Ilustración · Editorial",
         cover: "Ilustración_sin_título.png",
       },
       {
         folder: "DORITOS DINAMITA",
+        desc: [
+          "Diseñé un afiche publicitario inspirado en un comercial de Doritos Dinamita para el Super Bowl. Usé los personajes que ya aparecían en la campaña y trabajé la composición para trasladar la energía del comercial a una sola imagen.",
+          "Exageré la escala de los personajes dentro del afiche para darles una presencia que acompañara la intensidad del producto. El reto fue reunir al producto y a los personajes en una composición en la que ambos expresaran la misma idea de sabor intenso.",
+        ],
         name: "Doritos Dinamita",
         cover: "KeyVisual_DinaMita.png",
       },
@@ -1521,19 +1584,17 @@ window.createPortfolioComponent = function createPortfolioComponent(
           }),
         );
         return h(
-          PROJECT_GALLERY_ENABLED ? "button" : "article",
+          "button",
           {
             class: "dproj",
-            ...(PROJECT_GALLERY_ENABLED ? {
-              type: "button",
-              "data-gallery": "",
-              "data-k": k,
-              onclick: (e) => {
-                // Un arrastre del carrusel no abre el proyecto.
-                if (dragMoved) return e.preventDefault();
-                openDetail(di, k, media);
-              },
-            } : {}),
+            type: "button",
+            "data-gallery": "",
+            "data-k": k,
+            onclick: (e) => {
+              // Un arrastre del carrusel no abre el proyecto.
+              if (dragMoved) return e.preventDefault();
+              openDetail(di, k, media);
+            },
           },
           media,
           h(
@@ -1546,7 +1607,7 @@ window.createPortfolioComponent = function createPortfolioComponent(
               h("span", { class: "dproj__name" }, p.name),
               p.cat && h("span", { class: "dproj__cat" }, p.cat),
             ),
-            PROJECT_GALLERY_ENABLED && h("span", { class: "dproj__more" }, "Ver proyecto"),
+            h("span", { class: "dproj__more" }, "Ver proyecto"),
           ),
         );
       };
@@ -1866,11 +1927,24 @@ window.createPortfolioComponent = function createPortfolioComponent(
               { class: "pdetail__meta" },
               p.cat && h("span", null, p.cat),
               p.tag && h("span", null, p.tag),
-              manifest && h("span", null, `${pad(files.length)} imágenes`),
+              PROJECT_GALLERY_ENABLED &&
+                manifest &&
+                h("span", null, `${pad(files.length)} imágenes`),
             ),
           ),
-          lead,
-          rest.length > 0 &&
+          h(
+            "div",
+            { class: "pdetail__body" },
+            p.desc &&
+              h(
+                "div",
+                { class: "pdetail__desc" },
+                p.desc.map((t) => h("p", null, t)),
+              ),
+            lead,
+          ),
+          PROJECT_GALLERY_ENABLED &&
+            rest.length > 0 &&
             h(
               "div",
               { class: "pdetail__gallery" },
@@ -1916,7 +1990,7 @@ window.createPortfolioComponent = function createPortfolioComponent(
           el.setAttribute("aria-label", DISCIPLINES[di].projects[kk].name);
           el.scrollTop = 0;
           el.querySelector(".pdetail__close").focus({ preventScroll: true });
-          reveal(el.querySelectorAll(".pdetail__head > *, .pdetail__lead"));
+          reveal(el.querySelectorAll(".pdetail__head > *, .pdetail__desc, .pdetail__lead"));
         };
         detail = { el, di, k, fill };
         layer.append(el);
